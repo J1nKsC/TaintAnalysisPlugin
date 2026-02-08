@@ -1,0 +1,29 @@
+<idea-plugin>
+    <id>com.security.taintanalysis</id>
+    <name>Taint Analysis Helper</name>
+    <vendor email="support@example.com" url="http://www.example.com">Security Tools</vendor>
+
+    <description><![CDATA[
+    Finds vulnerability chains using IntelliJ PSI.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.security.plugin.settings.TaintSettingsState"/>
+        <applicationConfigurable parentId="tools" instance="com.security.plugin.settings.TaintSettingsConfigurable"
+                                 id="com.security.plugin.settings.TaintSettingsConfigurable"
+                                 displayName="Taint Analysis Rules"/>
+    </extensions>
+
+    <actions>
+        <group id="TaintAnalysisGroup" text="Taint Analysis" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="RunTaintAnalysis" class="com.security.plugin.TaintAnalysisAction" text="Run Analysis" description="Run taint analysis on current project">
+            </action>
+            <action id="TaintAnalysisSettings" class="com.security.plugin.TaintSettingsAction" text="Configure Rules" description="Open taint analysis rules settings">
+            </action>
+        </group>
+    </actions>
+</idea-plugin>
